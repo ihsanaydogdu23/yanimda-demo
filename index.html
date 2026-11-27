@@ -1,177 +1,200 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Yanımda"><meta name="theme-color" content="#2F6BE4"><style>html,body{height:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Yanımda</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-  /* Üstte ekran seçici; altta telefon çerçevesinde sade kullanıcı ekranı ya da yönetici paneli. Token temelli, iki temalı. */
+  /* Tam ekran gerçek uygulama: çocuğun ana ekranı + PIN kilitli ebeveyn paneli. Token temelli, iki temalı, erişilebilir. */
   :root{
-    --bg:#EEF2F7; --surface:#FFFFFF; --surface-2:#F5F8FC; --ink:#15233B; --muted:#5B6B82;
-    --line:#E1E8F1; --primary:#2563C9; --primary-2:#13A8E0; --primary-soft:#E7F0FF; --help:#E4532A; --ok:#1E9E6A; --mic:#7C5CD6;
-    --shadow:0 1px 2px rgba(15,35,60,.06),0 14px 34px -16px rgba(15,35,60,.26);
-    --r:22px; --fh:"Nunito",system-ui,sans-serif; --fb:"Inter",system-ui,sans-serif;
+    --bg1:#EAF2FF; --bg2:#F5F1FF; --bg:#EEF3FA; --surface:#FFFFFF; --surface-2:#F4F8FC; --ink:#152338; --muted:#637189;
+    --line:#E5ECF5; --primary:#2F6BE4; --primary-2:#2FB0E6; --primary-soft:#E7F0FF; --sos:#E23B4E; --ok:#15A66A; --mic:#7C5CD6; --amber:#F2A93B;
+    --shadow:0 1px 2px rgba(15,35,60,.05),0 16px 36px -18px rgba(15,35,60,.28);
+    --fh:"Nunito",system-ui,sans-serif; --fb:"Inter",system-ui,sans-serif;
   }
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-    --bg:#0E1522; --surface:#18212F; --surface-2:#131B27; --ink:#EAF0F8; --muted:#9AACC4;
-    --line:#2A3850; --primary:#5B9BF0; --primary-2:#35C0E8; --primary-soft:#1B2C47; --help:#F06A45; --ok:#35B881; --mic:#A58CF0;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 16px 36px -18px rgba(0,0,0,.6); color-scheme:dark;
+    --bg1:#0C1424; --bg2:#0E1A2C; --bg:#0D1726; --surface:#172231; --surface-2:#121C2A; --ink:#EAF1FB; --muted:#93A6C0;
+    --line:#273549; --primary:#5B9BF0; --primary-2:#38C0EA; --primary-soft:#1B2C47; --sos:#F2556A; --ok:#2BBE82; --mic:#A58CF0; --amber:#F5B133;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 40px -20px rgba(0,0,0,.65); color-scheme:dark;
   }}
   :root[data-theme="dark"]{
-    --bg:#0E1522; --surface:#18212F; --surface-2:#131B27; --ink:#EAF0F8; --muted:#9AACC4;
-    --line:#2A3850; --primary:#5B9BF0; --primary-2:#35C0E8; --primary-soft:#1B2C47; --help:#F06A45; --ok:#35B881; --mic:#A58CF0;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 16px 36px -18px rgba(0,0,0,.6); color-scheme:dark;
+    --bg1:#0C1424; --bg2:#0E1A2C; --bg:#0D1726; --surface:#172231; --surface-2:#121C2A; --ink:#EAF1FB; --muted:#93A6C0;
+    --line:#273549; --primary:#5B9BF0; --primary-2:#38C0EA; --primary-soft:#1B2C47; --sos:#F2556A; --ok:#2BBE82; --mic:#A58CF0; --amber:#F5B133;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 40px -20px rgba(0,0,0,.65); color-scheme:dark;
   }
+  /* Yüksek kontrast */
+  .app.hc{--muted:#2a3850;--line:#9aa7bb;--ink:#06101f}
+  .app.hc.dk,:root[data-theme="dark"] .app.hc{--muted:#cfe0f5;--line:#6f88a8;--ink:#ffffff}
   *{box-sizing:border-box}
-  body{background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.5}
-  h1,h2,h3,h4{font-family:var(--fh);margin:0;letter-spacing:-.01em}
-  button{font-family:inherit;cursor:pointer}
-  img{max-width:100%}
-  .wrap{max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.5;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--fh);margin:0;letter-spacing:-.01em}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  img{max-width:100%;display:block}
 
-  .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-  .brand{display:flex;align-items:center;gap:11px;margin-right:auto}
-  .brand .mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,var(--primary),var(--primary-2));color:#fff;box-shadow:var(--shadow)}
-  .brand .mark svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  .brand b{font-family:var(--fh);font-weight:900;font-size:20px;display:block;line-height:1.05}
-  .brand small{color:var(--muted);font-size:12.5px}
-  .seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
-  .seg button{border:0;background:none;color:var(--muted);font-weight:700;font-size:14.5px;padding:9px 16px;border-radius:999px}
-  .seg button[aria-selected="true"]{background:var(--primary);color:#fff}
-  .icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink)}
-  .icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .note{display:flex;gap:9px;align-items:flex-start;background:var(--primary-soft);color:var(--ink);border-radius:14px;padding:11px 15px;font-size:13.5px;margin-bottom:18px}
-  .note svg{flex:0 0 auto;width:18px;height:18px;margin-top:1px;fill:none;stroke:var(--primary);stroke-width:2;stroke-linecap:round}
+  #app{min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(185deg,var(--bg1),var(--bg2) 55%,var(--bg))}
+  .pad{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 
-  .stage{display:flex;justify-content:center}
-  .phone{width:min(100%,430px);background:#0b0f16;border-radius:46px;padding:12px;box-shadow:0 40px 80px -30px rgba(10,15,25,.6),0 0 0 2px rgba(255,255,255,.04) inset}
-  .screen{position:relative;background:var(--bg);border-radius:36px;overflow:hidden;min-height:730px;display:flex;flex-direction:column}
-  .screen:fullscreen{border-radius:0;min-height:100vh}
-  .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:26px;background:#0b0f16;border-radius:0 0 16px 16px;z-index:5}
+  /* ---------------- ÇOCUK ANA EKRANI ---------------- */
+  .home{flex:1;display:flex;flex-direction:column;overflow:auto;--s:1}
+  #app[data-size="big"] .home{--s:1.14}
+  #app[data-size="xl"] .home{--s:1.3}
+  .status{display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top,0px)) 20px 2px;font-weight:800;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+  .status .sig{display:flex;align-items:center;gap:7px}
+  .status .sig svg{width:16px;height:16px;fill:currentColor}
+  .lockbtn{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--surface);box-shadow:var(--shadow);color:var(--muted);font:700 12.5px var(--fb)}
+  .lockbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2}
 
-  /* Sade kullanıcı ekranı */
-  .u{flex:1;display:flex;flex-direction:column;gap:15px;padding:40px 15px 16px;overflow:auto}
-  .u-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .u-hi{font-family:var(--fh);font-weight:800;font-size:25px;line-height:1.08}
-  .u-hi span{color:var(--primary)}
-  .u-date{color:var(--muted);font-size:13.5px;font-weight:600;margin-top:3px}
-  .u-clock{font-family:var(--fh);font-weight:900;font-size:28px;font-variant-numeric:tabular-nums}
-  .u-fs{width:38px;height:38px;border-radius:11px;border:0;background:var(--surface);color:var(--muted);display:grid;place-items:center;box-shadow:var(--shadow)}
-  .u-fs svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .u-label{font-family:var(--fh);font-weight:800;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:5px 2px -3px}
+  .hero{margin:6px 0 2px;padding:4px 2px}
+  .hero h1{font-size:calc(30px*var(--s));font-weight:900;line-height:1.04}
+  .hero h1 span{color:var(--primary)}
+  .hero p{margin:5px 0 0;color:var(--muted);font-weight:600;font-size:calc(14.5px*var(--s))}
 
-  .vsearch{border:0;width:100%;border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:14px;color:#fff;text-align:left;background:linear-gradient(120deg,var(--mic),var(--primary));box-shadow:var(--shadow)}
-  .vsearch .vm{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:0 0 auto}
-  .vsearch .vm svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .vsearch b{font-family:var(--fh);font-weight:800;font-size:18px;display:block}
-  .vsearch small{opacity:.85;font-size:13px}
+  .home-inner{display:flex;flex-direction:column;gap:16px;padding:10px 0 20px}
+  .lbl{font-family:var(--fh);font-weight:800;font-size:calc(13.5px*var(--s));color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:4px 2px -4px;display:flex;align-items:center;justify-content:space-between}
+  .lbl .read{display:inline-flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;color:var(--primary);font-size:calc(12.5px*var(--s))}
+  .lbl .read svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
 
-  .people{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .person{position:relative;border:0;text-align:left;background:var(--surface);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:11px;box-shadow:var(--shadow);min-height:150px;transition:transform .12s}
-  .person:active{transform:scale(.97)}
-  .avatar{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--fh);font-weight:900;font-size:26px;overflow:hidden;flex:0 0 auto}
+  .vsearch{width:100%;border-radius:24px;padding:17px 20px;display:flex;align-items:center;gap:15px;color:#fff;text-align:left;background:linear-gradient(120deg,var(--mic),var(--primary));box-shadow:0 14px 30px -14px color-mix(in srgb,var(--primary) 70%,transparent)}
+  .vsearch .vm{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:0 0 auto}
+  .vsearch .vm svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .vsearch b{font-family:var(--fh);font-weight:800;font-size:calc(19px*var(--s));display:block}
+  .vsearch small{opacity:.9;font-size:calc(13px*var(--s))}
+
+  .people{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .person{position:relative;text-align:center;background:var(--surface);border-radius:26px;padding:18px 14px 16px;display:flex;flex-direction:column;align-items:center;gap:9px;box-shadow:var(--shadow);transition:transform .12s}
+  .person:active{transform:scale(.96)}
+  .avatar{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--fh);font-weight:900;font-size:32px;overflow:hidden;box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
   .avatar img{width:100%;height:100%;object-fit:cover}
-  .person .nm{font-family:var(--fh);font-weight:800;font-size:20px;color:var(--ink);line-height:1.1}
-  .person .rl{color:var(--muted);font-size:13px;margin-top:-7px}
-  .person .cta{margin-top:auto;display:inline-flex;align-items:center;gap:7px;color:var(--ok);font-weight:800;font-size:14.5px}
+  .person .nm{font-family:var(--fh);font-weight:800;font-size:calc(20px*var(--s));line-height:1.1}
+  .person .rl{color:var(--muted);font-size:calc(12.5px*var(--s));margin-top:-6px}
+  .person .cta{margin-top:4px;display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;background:var(--ok);color:#fff;font-weight:800;font-size:calc(14px*var(--s))}
   .person .cta svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-  .vbtn{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:12px;border:0;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center}
+  .vbtn{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:13px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center}
   .vbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-  .apps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .app{border:0;background:var(--surface);border-radius:20px;padding:15px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);font-family:var(--fh);font-weight:800;font-size:16.5px;color:var(--ink)}
-  .app .ai{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:0 0 auto}
-  .app .ai svg{width:26px;height:26px}
-  .routine{background:var(--surface);border-radius:22px;padding:15px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
-  .step{display:flex;align-items:center;gap:13px}
-  .step .em{width:46px;height:46px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;font-size:24px;flex:0 0 auto}
-  .step .tt{font-family:var(--fh);font-weight:800;font-size:16.5px;line-height:1.15}
-  .step .tm{color:var(--muted);font-size:12.5px;font-weight:600}
-  .step.now{background:var(--primary-soft);margin-inline:-5px;padding:8px 5px;border-radius:14px}
+  .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:360px){.apps{grid-template-columns:repeat(3,1fr)}}
+  .app-tile{display:flex;flex-direction:column;align-items:center;gap:7px}
+  .app-tile .ai{width:100%;aspect-ratio:1;max-width:76px;border-radius:22px;display:grid;place-items:center;color:#fff;box-shadow:var(--shadow)}
+  .app-tile .ai svg{width:40%;height:40%}
+  .app-tile span{font-family:var(--fh);font-weight:700;font-size:calc(12.5px*var(--s));text-align:center;line-height:1.1}
+
+  .routine{background:var(--surface);border-radius:24px;padding:8px 14px;box-shadow:var(--shadow)}
+  .step{display:flex;align-items:center;gap:13px;padding:11px 4px}
+  .step+.step{border-top:1px solid var(--line)}
+  .step .em{width:50px;height:50px;border-radius:15px;background:var(--surface-2);display:grid;place-items:center;font-size:27px;flex:0 0 auto}
+  .step .tt{font-family:var(--fh);font-weight:800;font-size:calc(16.5px*var(--s));line-height:1.15}
+  .step .tm{color:var(--muted);font-size:calc(12.5px*var(--s));font-weight:700}
+  .step.now{background:var(--primary-soft);border-radius:16px;border-top:0!important;margin:2px -6px;padding:11px 10px}
   .step.now .em{background:var(--primary);color:#fff}
+  .step.now+.step{border-top:0}
   .step.done .tt{color:var(--muted)}
   .step .chk{margin-left:auto;color:var(--ok)}
-  .step .chk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-  .help-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:2px}
-  .bigbtn{border:0;border-radius:20px;padding:18px 14px;font-family:var(--fh);font-weight:900;font-size:19px;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px}
-  .bigbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-  .bigbtn.help{background:var(--help)}
+  .step .chk svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .step .next{margin-left:auto;font:800 11px var(--fb);text-transform:uppercase;letter-spacing:.05em;color:var(--primary);background:#fff;padding:4px 9px;border-radius:999px}
+
+  .home-actions{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1.25fr;gap:12px;padding:14px 0 calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 42%)}
+  .bigbtn{border-radius:22px;padding:18px 14px;font-family:var(--fh);font-weight:900;font-size:calc(19px*var(--s));color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:var(--shadow)}
+  .bigbtn svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
   .bigbtn.ok{background:var(--ok)}
+  .bigbtn.sos{background:var(--sos);box-shadow:0 14px 30px -12px color-mix(in srgb,var(--sos) 70%,transparent)}
 
-  /* Kaplama: çağrı / sesli arama / bildirim */
-  .overlay{position:absolute;inset:0;z-index:20;background:linear-gradient(160deg,#10243f,#0b1626);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center}
-  .overlay .big-av{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-family:var(--fh);font-weight:900;font-size:46px;color:#fff;overflow:hidden;box-shadow:0 0 0 10px rgba(255,255,255,.08)}
+  /* ---------------- KAPLAMALAR ---------------- */
+  .overlay{position:fixed;inset:0;z-index:40;background:linear-gradient(165deg,#112744,#0b1626);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;text-align:center}
+  .overlay .big-av{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;font-family:var(--fh);font-weight:900;font-size:48px;color:#fff;overflow:hidden;box-shadow:0 0 0 12px rgba(255,255,255,.08)}
   .overlay .big-av img{width:100%;height:100%;object-fit:cover}
-  .overlay h2{font-size:28px;font-family:var(--fh);font-weight:900}
-  .overlay p{color:#b9c7dc;font-size:16px;margin:0}
+  .overlay h2{font-size:30px;font-weight:900}
+  .overlay p{color:#b9c7dc;font-size:17px;margin:0;max-width:340px}
   .pulse{animation:pulse 1.4s infinite}
-  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.04)}}
-  .ov-mic{background:linear-gradient(160deg,#2a1d55,#140f2c)}
-  .ov-ok{background:linear-gradient(160deg,#10402c,#0b2619)}
-  .selfcam{position:absolute;top:16px;right:16px;width:96px;height:132px;border-radius:14px;object-fit:cover;background:#000;box-shadow:0 8px 20px rgba(0,0,0,.4);transform:scaleX(-1)}
-  .end{margin-top:4px;width:66px;height:66px;border-radius:50%;background:var(--help);border:0;display:grid;place-items:center;color:#fff}
-  .end svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-  .searchlinks{display:flex;flex-direction:column;gap:10px;width:min(100%,300px)}
-  .searchlinks a{display:flex;align-items:center;justify-content:center;gap:9px;padding:14px;border-radius:14px;background:#fff;color:#15233B;font-family:var(--fh);font-weight:800;font-size:16px}
-  .searchlinks a.yt{background:#E4532A;color:#fff}
-  .vstype{display:flex;gap:8px;width:min(100%,320px)}
-  .vstype input{flex:1;padding:13px;border-radius:12px;border:0;font-size:16px}
-  .vstype button{border:0;border-radius:12px;padding:0 18px;background:var(--primary-2);color:#fff;font-weight:800}
-  .tapaway{position:absolute;bottom:20px;color:#9fb3cc;font-size:13px}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.05)}}
+  .ov-mic{background:linear-gradient(165deg,#2a1d55,#140f2c)}
+  .ov-sos{background:linear-gradient(165deg,#5a1526,#2a0b13)}
+  .ov-ok{background:linear-gradient(165deg,#0f4430,#0b2619)}
+  .selfcam{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:18px;width:100px;height:140px;border-radius:16px;object-fit:cover;background:#000;box-shadow:0 8px 20px rgba(0,0,0,.5);transform:scaleX(-1)}
+  .end{margin-top:6px;width:70px;height:70px;border-radius:50%;background:var(--sos);display:grid;place-items:center;color:#fff}
+  .end svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .searchlinks{display:flex;flex-direction:column;gap:11px;width:min(100%,300px)}
+  .searchlinks a{display:flex;align-items:center;justify-content:center;gap:9px;padding:15px;border-radius:15px;background:#fff;color:#15233B;font-family:var(--fh);font-weight:800;font-size:16px}
+  .searchlinks a.yt{background:var(--sos);color:#fff}
+  .vstype{display:flex;gap:8px;width:min(100%,330px)}
+  .vstype input{flex:1;padding:14px;border-radius:13px;border:0;font-size:16px}
+  .vstype button{border-radius:13px;padding:0 20px;background:var(--primary-2);color:#fff;font-weight:800}
 
-  /* Yönetici paneli */
-  .admin{display:grid;grid-template-columns:1fr;gap:16px;max-width:760px;margin-inline:auto}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
-  .card>header{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+  /* PIN */
+  .pin{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px}
+  .pin h2{font-size:24px}
+  .pin .sub{color:var(--muted);margin-top:-10px;font-weight:600}
+  .dots{display:flex;gap:16px}
+  .dots i{width:16px;height:16px;border-radius:50%;background:var(--line);transition:.15s}
+  .dots i.on{background:var(--primary);transform:scale(1.15)}
+  .pin.err .dots i{background:var(--sos);animation:shake .4s}
+  @keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(100%,300px)}
+  .keys button{aspect-ratio:1.3;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);font-family:var(--fh);font-weight:800;font-size:26px;color:var(--ink)}
+  .keys button.alt{background:transparent;box-shadow:none;font-size:15px;color:var(--muted);font-weight:700}
+  .keys button:active{background:var(--primary-soft)}
+
+  /* ---------------- EBEVEYN PANELİ ---------------- */
+  .parent{flex:1;display:flex;flex-direction:column;overflow:auto;background:var(--bg)}
+  .pbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 12px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .pbar h1{font-size:20px;font-weight:900;margin-right:auto}
+  .pbar .lock{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;background:var(--ink);color:var(--surface);font-weight:800;font-size:13.5px}
+  .pbar .lock svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
+  .psections{display:flex;flex-direction:column;gap:15px;padding:16px 0 calc(28px + env(safe-area-inset-bottom,0px))}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+  .card>header{display:flex;align-items:center;gap:12px;padding:15px 16px;border-bottom:1px solid var(--line)}
   .card>header .ci{width:38px;height:38px;border-radius:11px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;flex:0 0 auto}
   .card>header .ci svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .card>header h3{font-size:17px;font-weight:800}
-  .card>header p{margin:0;color:var(--muted);font-size:12.5px}
+  .card>header h3{font-size:16.5px;font-weight:800}
+  .card>header p{margin:1px 0 0;color:var(--muted);font-size:12px}
   .card>header .add{margin-left:auto}
-  .body{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+  .cbody{padding:15px 16px;display:flex;flex-direction:column;gap:11px}
   .field{display:flex;flex-direction:column;gap:6px}
-  .field label{font-weight:700;font-size:13px;color:var(--muted)}
-  input[type=text],input[type=tel],select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:15px}
+  .field label{font-weight:700;font-size:12.5px;color:var(--muted)}
+  input[type=text],input[type=tel],input[type=password],select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:15px}
   input:focus,select:focus,button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
-  .row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+  .row{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
   .row .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--fh);font-weight:800;flex:0 0 auto;overflow:hidden}
   .row .av img{width:100%;height:100%;object-fit:cover}
-  .row .meta{min-width:0}
-  .row .meta b{font-family:var(--fh);font-size:15.5px}
-  .row .meta small{display:block;color:var(--muted);font-size:12.5px}
-  .row .acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .row .meta{min-width:0;flex:1}
+  .row .meta b{font-family:var(--fh);font-size:15px}
+  .row .meta small{display:block;color:var(--muted);font-size:12px}
+  .row .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   .mini{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:7px 11px;font-size:13px;font-weight:600}
-  .mini.danger{color:var(--help);border-color:color-mix(in srgb,var(--help) 40%,var(--line))}
-  .btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800;font-size:14.5px;background:var(--primary);color:#fff;display:inline-flex;align-items:center;gap:8px}
+  .mini.danger{color:var(--sos);border-color:color-mix(in srgb,var(--sos) 40%,var(--line))}
+  .btn{border-radius:12px;padding:11px 15px;font-weight:800;font-size:14px;background:var(--primary);color:#fff;display:inline-flex;align-items:center;gap:7px}
   .btn.ghost{background:var(--surface);color:var(--primary);border:1px solid var(--line)}
   .btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  .toggle{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
-  .sw{margin-left:auto;width:48px;height:28px;border-radius:999px;background:var(--line);border:0;position:relative;transition:background .15s;flex:0 0 auto}
+  .toggle{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+  .toggle b{font-family:var(--fh);font-size:14.5px}
+  .sw{margin-left:auto;width:48px;height:28px;border-radius:999px;background:var(--line);position:relative;transition:background .15s;flex:0 0 auto}
   .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
   .sw[aria-pressed="true"]{background:var(--ok)}
   .sw[aria-pressed="true"]::after{transform:translateX(20px)}
+  .seg2{display:flex;gap:7px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:4px}
+  .seg2 button{flex:1;padding:9px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--muted)}
+  .seg2 button[aria-pressed="true"]{background:var(--primary);color:#fff}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:7px}
+  .chip{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:7px}
   .chip[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
-  .hint{color:var(--muted);font-size:12.5px}
-  .perm{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
-  .perm .pi{width:38px;height:38px;border-radius:11px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;flex:0 0 auto}
-  .perm .pi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .perm b{font-family:var(--fh);font-size:15px}
-  .pill{margin-left:auto;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--line);color:var(--muted)}
+  .hint{color:var(--muted);font-size:12px}
+  .pill{margin-left:auto;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--line);color:var(--muted)}
   .pill.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
-  .pill.no{background:color-mix(in srgb,var(--help) 20%,transparent);color:var(--help)}
-
+  .pill.no{background:color-mix(in srgb,var(--sos) 20%,transparent);color:var(--sos)}
   .photopick{display:flex;align-items:center;gap:12px}
-  .pp-prev{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--fh);font-weight:800;overflow:hidden;flex:0 0 auto}
+  .pp-prev{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--fh);font-weight:800;overflow:hidden;flex:0 0 auto}
   .pp-prev img{width:100%;height:100%;object-fit:cover}
+  .demo-tag{text-align:center;color:var(--muted);font-size:11.5px;padding:0 0 8px}
 
   /* Modal */
-  .modal{position:fixed;inset:0;z-index:50;background:rgba(10,16,26,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}
+  .modal{position:fixed;inset:0;z-index:60;background:rgba(10,16,26,.55);display:flex;align-items:flex-end;justify-content:center}
   @media(min-width:560px){.modal{align-items:center;padding:20px}}
-  .sheet{background:var(--surface);width:min(100%,480px);border-radius:22px 22px 0 0;box-shadow:var(--shadow);max-height:92vh;overflow:auto}
+  .sheet{background:var(--surface);width:min(100%,480px);border-radius:24px 24px 0 0;box-shadow:var(--shadow);max-height:92vh;overflow:auto;padding-bottom:env(safe-area-inset-bottom,0px)}
   @media(min-width:560px){.sheet{border-radius:22px}}
   .sheet>header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface)}
   .sheet>header h3{font-size:17px;font-weight:800}
-  .sheet .body{gap:14px}
+  .iconbtn{width:40px;height:40px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;color:var(--ink)}
+  .iconbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .sheet .cbody{gap:14px}
   .sheet .foot{display:flex;gap:10px;padding:16px 18px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--surface)}
   .sheet .foot .btn{flex:1;justify-content:center}
   .swatches{display:flex;gap:9px;flex-wrap:wrap}
@@ -180,61 +203,32 @@
   .emojis{display:flex;gap:7px;flex-wrap:wrap}
   .emojis button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:22px}
   .emojis button[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft)}
-  .foot-note{max-width:760px;margin:22px auto 0;color:var(--muted);font-size:12.5px;text-align:center}
-  @media(max-width:460px){.phone{padding:8px;border-radius:38px}.screen{border-radius:30px}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
-<div class="wrap">
-  <div class="top">
-    <div class="brand">
-      <span class="mark"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-      <div><b>Yanımda</b><small>Aile desteği · tasarım örneği</small></div>
-    </div>
-    <div class="seg" role="tablist" aria-label="Ekran seç">
-      <button role="tab" id="tab-user" aria-selected="true" onclick="setView('user')">Kızın Ekranı</button>
-      <button role="tab" id="tab-admin" aria-selected="false" onclick="setView('admin')">Yönetici Paneli</button>
-    </div>
-    <button class="icon-btn" aria-label="Koyu/açık tema" onclick="toggleTheme()"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
-  </div>
-
-  <div class="note">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-    <span>Tıklanabilir tasarım örneği. <b>Yönetici panelinde</b> yaptıkların <b>kızının ekranına anında</b> yansır. Sesli arama ve kamera, tarayıcıda izin verirsen gerçekten çalışır; izin yoksa güvenle yazıya düşer.</span>
-  </div>
-
-  <section id="view-user" class="stage">
-    <div class="phone">
-      <div class="screen" id="screen">
-        <div class="notch"></div>
-        <div class="u" id="userScreen"></div>
-        <div id="overlay"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="view-admin" class="admin" hidden></section>
-
-  <p class="foot-note">Yanımda — çalışma adı. Fotoğraflar ve bilgiler örnek/boştur; her şey yalnızca bu cihazda saklanır, dışarı gönderilmez.</p>
+<div id="app">
+  <section class="home pad" id="home"></section>
+  <section class="parent pad" id="parent" hidden></section>
 </div>
-
+<div id="overlay"></div>
 <div id="modalHost"></div>
 
 <script>
 "use strict";
 const SW_COLORS=["#D1477A","#2F76C9","#E0893B","#1E9E6A","#7C5CD6","#C9452F","#0E8AA8","#5B6B82"];
-const EMOJIS=["🍳","💊","🍽️","📺","🌙","🚶","🎵","📞","🧩","☀️","🛁","👟"];
+const EMOJIS=["🍳","💊","🍽️","📺","🌙","🚶","🎵","📞","🧩","☀️","🛁","👟","📖","💧","🦷"];
 const ICONS={
-  play:'<svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="rgba(255,255,255,.25)"/><path d="M10 9.2v5.6l5-2.8z" fill="#fff"/></svg>',
-  chat:'<svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v10H9l-4 3.5V15H4z" fill="rgba(255,255,255,.25)"/><path d="M8 9h8M8 12h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
-  music:'<svg viewBox="0 0 24 24" fill="none"><path d="M9 17V6l10-2v11" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17" r="2.4" fill="#fff"/><circle cx="17" cy="15" r="2.4" fill="#fff"/></svg>',
-  photo:'<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" fill="rgba(255,255,255,.25)"/><circle cx="8.5" cy="10" r="1.8" fill="#fff"/><path d="M4 17l5-4 4 3 3-2.5 4 3.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  game:'<svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="7" width="19" height="10" rx="5" fill="rgba(255,255,255,.25)"/><path d="M7 10v4M5 12h4M15.5 11h.01M18 13h.01" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
-  search:'<svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="#fff" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="rgba(255,255,255,.28)"/><path d="M10 9.2v5.6l5-2.8z" fill="#fff"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v10H9l-4 3.5V15H4z" fill="rgba(255,255,255,.28)"/><path d="M8 9h8M8 12h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+  music:'<svg viewBox="0 0 24 24" fill="none"><path d="M9 17V6l10-2v11" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17" r="2.4" fill="#fff"/><circle cx="17" cy="15" r="2.4" fill="#fff"/></svg>',
+  photo:'<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" fill="rgba(255,255,255,.28)"/><circle cx="8.5" cy="10" r="1.8" fill="#fff"/><path d="M4 17l5-4 4 3 3-2.5 4 3.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  game:'<svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="7" width="19" height="10" rx="5" fill="rgba(255,255,255,.28)"/><path d="M7 10v4M5 12h4M15.5 11h.01M18 13h.01" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  tv:'<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="12" rx="3" fill="rgba(255,255,255,.28)"/><path d="M8 21h8M12 17v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
   star:'<svg viewBox="0 0 24 24" fill="none"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8z" fill="#fff"/></svg>'
 };
 const DEFAULT={
   userName:"Elif", voice:true,
+  settings:{pin:"1234",size:"normal",contrast:false,readAloud:false},
   contacts:[
     {id:"c1",name:"Anne",rel:"Annen",phone:"",color:"#D1477A",call:"both",photo:""},
     {id:"c2",name:"Baba",rel:"Baban",phone:"",color:"#2F76C9",call:"both",photo:""},
@@ -256,197 +250,191 @@ const DEFAULT={
   helpTo:["c1","c2"]
 };
 let S=load();
-function load(){try{const r=localStorage.getItem("yanimda2");if(r)return JSON.parse(r);}catch(e){}return structuredClone(DEFAULT);}
-function save(){try{localStorage.setItem("yanimda2",JSON.stringify(S));}catch(e){}}
+function load(){try{const r=localStorage.getItem("yanimda3");if(r){const o=JSON.parse(r);o.settings=Object.assign({},DEFAULT.settings,o.settings||{});return o;}}catch(e){}return structuredClone(DEFAULT);}
+function save(){try{localStorage.setItem("yanimda3",JSON.stringify(S));}catch(e){}}
 const uid=()=>"x"+Math.random().toString(36).slice(2,8);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const initials=n=>String(n).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toLocaleUpperCase("tr-TR");
 function avatarInner(c){return c.photo?`<img src="${c.photo}" alt="">`:esc(initials(c.name));}
-
-function setView(v){
-  document.getElementById("view-user").hidden=v!=="user";
-  document.getElementById("view-admin").hidden=v!=="admin";
-  document.getElementById("tab-user").setAttribute("aria-selected",v==="user");
-  document.getElementById("tab-admin").setAttribute("aria-selected",v==="admin");
-}
-function toggleTheme(){
-  const r=document.documentElement;
-  const dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
-  r.setAttribute("data-theme",dark?"light":"dark");
-  try{localStorage.setItem("yanimda-theme",dark?"light":"dark");}catch(e){}
-}
+function isDark(){const r=document.documentElement;return r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);}
+function applyPrefs(){const app=document.getElementById("app");app.dataset.size=S.settings.size;app.classList.toggle("hc",!!S.settings.contrast);app.classList.toggle("dk",isDark());}
 try{const t=localStorage.getItem("yanimda-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}
-function goFull(){const el=document.getElementById("screen");if(document.fullscreenElement){document.exitFullscreen();}else if(el.requestFullscreen){el.requestFullscreen().catch(()=>{});}}
+function speak(t){if(!S.settings.readAloud||!("speechSynthesis"in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="tr-TR";u.rate=.95;speechSynthesis.speak(u);}catch(e){}}
 
-/* ---------- Sade ekran ---------- */
+/* ---------- Çocuk ekranı ---------- */
 function clockStr(){return new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});}
-function renderUser(){
-  const el=document.getElementById("userScreen");
+function renderHome(){
+  applyPrefs();
+  const el=document.getElementById("home");
   const now=S.routine.find(r=>!r.done);
   const dateStr=new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});
   const people=S.contacts.map(c=>`
     <button class="person" onclick="call('${c.id}','${c.call==='video'?'video':'voice'}')" aria-label="${esc(c.name)} ara">
       ${c.call!=='voice'?`<button class="vbtn" onclick="event.stopPropagation();call('${c.id}','video')" aria-label="${esc(c.name)} görüntülü ara"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="M15 10l6-3v10l-6-3z"/></svg></button>`:''}
       <span class="avatar" style="background:${c.color}">${avatarInner(c)}</span>
-      <span class="nm">${esc(c.name)}</span>
-      <span class="rl">${esc(c.rel||'')}</span>
-      <span class="cta"><svg viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>${c.call==='video'?'Görüntülü ara':'Ara'}</span>
+      <span class="nm">${esc(c.name)}</span><span class="rl">${esc(c.rel||'')}</span>
+      <span class="cta"><svg viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>${c.call==='video'?'Görüntülü':'Ara'}</span>
     </button>`).join("");
   const apps=S.apps.filter(a=>a.on).map(a=>`
-    <button class="app" onclick="openApp('${esc(a.name)}')"><span class="ai" style="background:${a.color}">${ICONS[a.icon]||ICONS.star}</span>${esc(a.name)}</button>`).join("");
+    <button class="app-tile" onclick="openApp('${esc(a.name)}')"><span class="ai" style="background:${a.color}">${ICONS[a.icon]||ICONS.star}</span><span>${esc(a.name)}</span></button>`).join("");
   const steps=S.routine.map(r=>`
     <div class="step ${r.done?'done':''} ${r===now?'now':''}">
       <span class="em">${r.icon||'•'}</span>
       <span><span class="tt">${esc(r.title)}</span><br><span class="tm">${esc(r.time)}</span></span>
-      ${r.done?'<span class="chk"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></span>':''}
+      ${r.done?'<span class="chk"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></span>':r===now?'<span class="next">şimdi</span>':''}
     </div>`).join("");
   el.innerHTML=`
-    <div class="u-head">
-      <div><div class="u-hi">Günaydın,<br><span>${esc(S.userName||'')}</span></div><div class="u-date">${dateStr}</div></div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><div class="u-clock" id="clk">${clockStr()}</div>
-      <button class="u-fs" onclick="goFull()" aria-label="Tam ekran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+    <div class="status">
+      <span id="clk">${clockStr()}</span>
+      <button class="lockbtn" onclick="askPin()" aria-label="Ebeveyn ayarları"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Ebeveyn</button>
     </div>
-    ${S.voice?`<button class="vsearch" onclick="voiceSearch()"><span class="vm"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><span><b>Sesli arama</b><small>Dokun ve konuş — Google'da ararım</small></span></button>`:''}
-    <div class="u-label">Birini ara</div>
-    <div class="people">${people||'<p style="color:var(--muted)">Panelden kişi ekleyin.</p>'}</div>
-    ${apps?`<div class="u-label">Uygulamalarım</div><div class="apps">${apps}</div>`:''}
-    <div class="u-label">Bugün</div>
-    <div class="routine">${steps}</div>
-    <div class="help-row">
+    <div class="hero"><h1>Merhaba,<br><span>${esc(S.userName||'')}</span> 👋</h1><p>${dateStr}</p></div>
+    <div class="home-inner">
+      ${S.voice?`<button class="vsearch" onclick="voiceSearch()"><span class="vm"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><span><b>Sesli arama</b><small>Dokun ve konuş</small></span></button>`:''}
+      <div class="lbl">Birini ara</div>
+      <div class="people">${people||'<p class="hint">Ebeveyn panelinden kişi ekleyin.</p>'}</div>
+      ${apps?`<div class="lbl">Uygulamalarım</div><div class="apps">${apps}</div>`:''}
+      <div class="lbl">Bugün${("speechSynthesis"in window)?`<button class="read" onclick="readPlan()"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Oku</button>`:''}</div>
+      <div class="routine">${steps}</div>
+    </div>
+    <div class="home-actions">
       <button class="bigbtn ok" onclick="imOk()"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg>İyiyim</button>
-      <button class="bigbtn help" onclick="helpNow()"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01" stroke="#fff"/></svg>Yardım</button>
+      <button class="bigbtn sos" onclick="sos()"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01" stroke="#fff"/></svg>Yardım · SOS</button>
     </div>`;
 }
+function readPlan(){const t=S.routine.map(r=>r.time+" "+r.title).join(". ");speak("Bugünkü planın. "+t);}
+
+/* ---------- Medya/kaplamalar ---------- */
 let stream=null,rec=null;
-function stopMedia(){try{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}catch(e){}try{if(rec){rec.onresult=rec.onerror=rec.onend=null;rec.stop();rec=null;}}catch(e){}}
+function stopMedia(){try{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}catch(e){}try{if(rec){rec.onresult=rec.onerror=rec.onend=null;rec.stop();rec=null;}}catch(e){}try{if("speechSynthesis"in window)speechSynthesis.cancel();}catch(e){}}
 function ov(html){document.getElementById("overlay").innerHTML=html;}
 function closeOv(){stopMedia();ov("");}
-
 async function call(id,type){
-  const c=S.contacts.find(x=>x.id===id);if(!c)return;
+  const c=S.contacts.find(x=>x.id===id);if(!c)return;speak(c.name);
   ov(`<div class="overlay"><video class="selfcam" id="selfcam" autoplay muted playsinline hidden></video>
     <div class="big-av pulse" style="background:${c.color}">${avatarInner(c)}</div>
     <h2>${esc(c.name)}</h2><p>${type==='video'?'Görüntülü aranıyor…':'Aranıyor…'}</p>
     <button class="end" onclick="closeOv()" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" transform="rotate(135 12 12)"/></svg></button>
-    <div class="tapaway">(örnek arama)</div></div>`);
+    <div style="position:absolute;bottom:22px;color:#9fb3cc;font-size:13px">(örnek arama)</div></div>`);
   if(type==='video'&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
     try{stream=await navigator.mediaDevices.getUserMedia({video:true});const v=document.getElementById("selfcam");if(v){v.srcObject=stream;v.hidden=false;}}catch(e){}
   }
 }
-function openApp(n){ov(`<div class="overlay"><div class="big-av" style="background:var(--primary)">▶</div><h2>${esc(n)}</h2><p>Uygulama açılıyor… (örnek)</p><button class="end" style="background:var(--primary)" onclick="closeOv()" aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div>`);}
-function helpNow(){
+function openApp(n){speak(n);ov(`<div class="overlay"><div class="big-av" style="background:var(--primary)">▶</div><h2>${esc(n)}</h2><p>Uygulama açılıyor… (örnek)</p><button class="end" style="background:var(--primary)" onclick="closeOv()" aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div>`);}
+function sos(){
   const names=S.helpTo.map(id=>S.contacts.find(c=>c.id===id)).filter(Boolean).map(c=>c.name);
-  ov(`<div class="overlay"><div class="big-av pulse" style="background:var(--help)"><svg viewBox="0 0 24 24" style="width:54px;height:54px;fill:none;stroke:#fff;stroke-width:2.2"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/></svg></div>
-    <h2>Haber verildi</h2><p>${names.length?esc(names.join(" ve "))+" bilgilendirildi.":'Ailene bildirim gönderildi.'}</p>
+  speak("Yardım çağrıldı");
+  ov(`<div class="overlay ov-sos"><div class="big-av pulse" style="background:rgba(255,255,255,.15)"><svg viewBox="0 0 24 24" style="width:58px;height:58px;fill:none;stroke:#fff;stroke-width:2.2"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/></svg></div>
+    <h2>Yardım çağrıldı</h2><p>${names.length?esc(names.join(" ve "))+" bilgilendirildi ve konumun paylaşıldı.":'Ailene bildirim gönderildi.'}</p>
     <button class="end" style="background:var(--ok)" onclick="closeOv()" aria-label="Tamam"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></button></div>`);
 }
-function imOk(){ov(`<div class="overlay ov-ok"><div class="big-av" style="background:var(--ok)"><svg viewBox="0 0 24 24" style="width:54px;height:54px;fill:none;stroke:#fff;stroke-width:2.6"><path d="M4 12.5l5 5L20 6"/></svg></div><h2>Teşekkürler</h2><p>Ailene "iyiyim" mesajı gönderildi.</p><button class="end" style="background:var(--ok)" onclick="closeOv()" aria-label="Tamam"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></button></div>`);}
+function imOk(){speak("İyiyim");ov(`<div class="overlay ov-ok"><div class="big-av" style="background:var(--ok)"><svg viewBox="0 0 24 24" style="width:56px;height:56px;fill:none;stroke:#fff;stroke-width:2.6"><path d="M4 12.5l5 5L20 6"/></svg></div><h2>Teşekkürler</h2><p>Ailene "iyiyim" mesajı gönderildi.</p><button class="end" style="background:var(--ok)" onclick="closeOv()"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></button></div>`);}
 
-/* ---------- Sesli arama ---------- */
+/* Sesli arama */
 function searchUI(){return `<div class="searchlinks" id="vsRes" hidden><a id="vsG" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg> Google'da ara</a><a id="vsY" class="yt" target="_blank" rel="noopener">▶ YouTube'da ara</a></div>
   <div class="vstype"><input id="vsIn" type="text" placeholder="Yazarak da arayabilirsin" onkeydown="if(event.key==='Enter')setResults(this.value)"><button onclick="setResults(document.getElementById('vsIn').value)">Ara</button></div>`;}
-function setResults(q){
-  q=(q||"").trim();if(!q)return;
-  const res=document.getElementById("vsRes");if(!res)return;
-  document.getElementById("vsH").textContent='"'+q+'"';
-  document.getElementById("vsP").textContent="Nerede arayalım?";
-  document.getElementById("vsG").href="https://www.google.com/search?q="+encodeURIComponent(q);
-  document.getElementById("vsY").href="https://www.youtube.com/results?search_query="+encodeURIComponent(q);
-  res.hidden=false;
-}
+function setResults(q){q=(q||"").trim();if(!q)return;const res=document.getElementById("vsRes");if(!res)return;document.getElementById("vsH").textContent='"'+q+'"';document.getElementById("vsP").textContent="Nerede arayalım?";document.getElementById("vsG").href="https://www.google.com/search?q="+encodeURIComponent(q);document.getElementById("vsY").href="https://www.youtube.com/results?search_query="+encodeURIComponent(q);res.hidden=false;}
 function voiceSearch(){
-  ov(`<div class="overlay ov-mic">
-    <div class="big-av pulse" id="micAv" style="background:var(--mic)"><svg viewBox="0 0 24 24" style="width:52px;height:52px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></div>
-    <h2 id="vsH">Dinliyorum…</h2><p id="vsP">Ne aramak istersin?</p>
-    ${searchUI()}
+  ov(`<div class="overlay ov-mic"><div class="big-av pulse" id="micAv" style="background:var(--mic)"><svg viewBox="0 0 24 24" style="width:54px;height:54px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></div>
+    <h2 id="vsH">Dinliyorum…</h2><p id="vsP">Ne aramak istersin?</p>${searchUI()}
     <button class="end" style="background:var(--mic)" onclick="closeOv()" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`);
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){document.getElementById("vsH").textContent="Konuşarak ara";document.getElementById("vsP").textContent="Bu tarayıcı sesli aramayı desteklemiyor; yazabilirsin.";document.getElementById("micAv").classList.remove("pulse");return;}
-  try{
-    rec=new SR();rec.lang="tr-TR";rec.interimResults=true;rec.maxAlternatives=1;
+  if(!SR){const h=document.getElementById("vsH"),p=document.getElementById("vsP"),m=document.getElementById("micAv");h.textContent="Konuşarak ara";p.textContent="Bu tarayıcı sesli aramayı desteklemiyor; yazabilirsin.";m.classList.remove("pulse");return;}
+  try{rec=new SR();rec.lang="tr-TR";rec.interimResults=true;
     rec.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript;document.getElementById("vsH").textContent=t||"Dinliyorum…";if(e.results[e.results.length-1].isFinal)setResults(t);};
-    rec.onerror=ev=>{const h=document.getElementById("vsH"),p=document.getElementById("vsP"),m=document.getElementById("micAv");if(!h)return;m&&m.classList.remove("pulse");if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){h.textContent="Mikrofon izni gerekli";p.textContent="İzin verince konuşarak arayabilirsin. Şimdilik yazabilirsin.";}else{h.textContent="Konuşarak ara";p.textContent="Sesi alamadım; yazarak arayabilirsin.";}};
+    rec.onerror=ev=>{const h=document.getElementById("vsH"),p=document.getElementById("vsP"),m=document.getElementById("micAv");if(!h)return;m&&m.classList.remove("pulse");if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){h.textContent="Mikrofon izni gerekli";p.textContent="İzin verince konuşarak ararsın; şimdilik yazabilirsin.";}else{h.textContent="Konuşarak ara";p.textContent="Sesi alamadım; yazarak arayabilirsin.";}};
     rec.onend=()=>{const m=document.getElementById("micAv");m&&m.classList.remove("pulse");};
     rec.start();
   }catch(e){document.getElementById("vsH").textContent="Konuşarak ara";document.getElementById("vsP").textContent="Yazarak da arayabilirsin.";}
 }
 
-/* ---------- Yönetici paneli ---------- */
-function ic(p){return `<svg viewBox="0 0 24 24">${p}</svg>`;}
-function renderAdmin(){
-  const el=document.getElementById("view-admin");
-  const contactRows=S.contacts.map(c=>`
-    <div class="row"><span class="av" style="background:${c.color}">${avatarInner(c)}</span>
-      <div class="meta"><b>${esc(c.name)}</b><small>${esc(c.rel||'—')} · ${c.call==='both'?'Sesli + görüntülü':c.call==='video'?'Görüntülü':'Sesli'}${c.photo?' · fotoğraflı':''}</small></div>
-      <div class="acts"><button class="mini" onclick="editContact('${c.id}')">Düzenle</button><button class="mini danger" onclick="delItem('contacts','${c.id}')">Sil</button></div>
-    </div>`).join("")||'<p class="hint">Henüz kişi yok.</p>';
-  const appRows=S.apps.map(a=>`
-    <div class="toggle"><span class="ai" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:${a.color}">${ICONS[a.icon]||ICONS.star}</span>
-      <b style="font-family:var(--fh)">${esc(a.name)}</b>
-      <button class="sw" aria-pressed="${a.on}" aria-label="${esc(a.name)} göster" onclick="toggleApp('${a.id}')"></button></div>`).join("");
-  const routineRows=S.routine.map(r=>`
-    <div class="row"><span class="av" style="background:var(--surface);color:var(--ink);font-size:21px">${r.icon}</span>
-      <div class="meta"><b>${esc(r.title)}</b><small>${esc(r.time)}</small></div>
-      <div class="acts"><button class="mini" onclick="editStep('${r.id}')">Düzenle</button><button class="mini danger" onclick="delItem('routine','${r.id}')">Sil</button></div>
-    </div>`).join("")||'<p class="hint">Henüz rutin yok.</p>';
-  const helpChips=S.contacts.map(c=>`<button class="chip" aria-pressed="${S.helpTo.includes(c.id)}" onclick="toggleHelp('${c.id}')"><span class="av" style="width:20px;height:20px;font-size:11px;background:${c.color}">${avatarInner(c)}</span>${esc(c.name)}</button>`).join("")||'<p class="hint">Önce kişi ekleyin.</p>';
-  el.innerHTML=`
-    <div class="card"><header><span class="ci">${ic('<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20a7 7 0 0 1 14 0z"/>')}</span><div><h3>Kullanıcı</h3><p>Ekranda görünen ad</p></div></header>
-      <div class="body"><div class="field"><label for="un">Ad</label><input id="un" type="text" value="${esc(S.userName)}" oninput="S.userName=this.value;save();renderUser()"></div></div></div>
-
-    <div class="card"><header><span class="ci">${ic('<path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>')}</span><div><h3>Güvenli kişiler</h3><p>Fotoğraf ekle — çocuk resimden tanır</p></div><button class="btn add" onclick="editContact()">${ic('<path d="M12 5v14M5 12h14"/>')}Kişi ekle</button></header>
-      <div class="body">${contactRows}</div></div>
-
-    <div class="card"><header><span class="ci">${ic('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>')}</span><div><h3>Sesli arama ve izinler</h3><p>Mikrofon ve kamera</p></div></header>
-      <div class="body">
-        <div class="toggle"><span class="ci" style="background:var(--primary-soft);color:var(--primary);width:36px;height:36px;border-radius:10px;display:grid;place-items:center">${ic('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')}</span><b style="font-family:var(--fh)">Sesli arama butonu</b><button class="sw" aria-pressed="${S.voice}" aria-label="Sesli arama" onclick="S.voice=!S.voice;save();renderAdmin();renderUser()"></button></div>
-        <div class="perm"><span class="pi">${ic('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>')}</span><b>Mikrofon</b><span class="pill" id="permMic">bilinmiyor</span></div>
-        <div class="perm"><span class="pi">${ic('<rect x="3" y="6" width="12" height="12" rx="3"/><path d="M15 10l6-3v10l-6-3z"/>')}</span><b>Kamera</b><span class="pill" id="permCam">bilinmiyor</span></div>
-        <button class="btn ghost" onclick="askPerms()">${ic('<path d="M12 5v14M5 12h14"/>')}İzinleri test et</button>
-        <p class="hint">Sesli arama için mikrofon, görüntülü arama için kamera izni gerekir. İzin tarayıcıdan bir kez istenir; reddedilirse arama yazıya düşer.</p>
-      </div></div>
-
-    <div class="card"><header><span class="ci">${ic('<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 7h6"/>')}</span><div><h3>Uygulamalar</h3><p>Ekranda hangileri görünsün</p></div><button class="btn ghost add" onclick="addApp()">${ic('<path d="M12 5v14M5 12h14"/>')}Ekle</button></header>
-      <div class="body">${appRows}</div></div>
-
-    <div class="card"><header><span class="ci">${ic('<rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M8 3v4M16 3v4"/>')}</span><div><h3>Günlük rutin</h3><p>Görsel plan ve hatırlatmalar</p></div><button class="btn add" onclick="editStep()">${ic('<path d="M12 5v14M5 12h14"/>')}Adım ekle</button></header>
-      <div class="body">${routineRows}</div></div>
-
-    <div class="card"><header><span class="ci">${ic('<path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/>')}</span><div><h3>Yardım butonu</h3><p>"Yardım" basınca kime bildirim gitsin</p></div></header>
-      <div class="body"><div class="chips">${helpChips}</div></div></div>`;
-  refreshPerms();
+/* ---------- PIN kilidi ---------- */
+let pinBuf="";
+function askPin(){
+  pinBuf="";
+  document.getElementById("overlay").innerHTML=`<div class="pin" id="pinScr">
+    <h2>Ebeveyn ayarları</h2><p class="sub">Şifreyi girin</p>
+    <div class="dots" id="dots">${[0,1,2,3].map(()=>'<i></i>').join("")}</div>
+    <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button onclick="pinKey('${n}')">${n}</button>`).join("")}
+      <button class="alt" onclick="closeOv()">İptal</button><button onclick="pinKey('0')">0</button><button class="alt" onclick="pinKey('del')">Sil</button></div>
+  </div>`;
 }
-function delItem(key,id){S[key]=S[key].filter(x=>x.id!==id);if(key==='contacts')S.helpTo=S.helpTo.filter(h=>h!==id);save();renderAdmin();renderUser();}
-function toggleApp(id){const a=S.apps.find(x=>x.id===id);a.on=!a.on;save();renderAdmin();renderUser();}
-function toggleHelp(id){S.helpTo=S.helpTo.includes(id)?S.helpTo.filter(h=>h!==id):[...S.helpTo,id];save();renderAdmin();}
-function addApp(){openModal("Uygulama ekle",
-  `<div class="field"><label for="m_an">Uygulama adı</label><input id="m_an" type="text" placeholder="Örn. Oyunlar"></div>`,
-  ()=>{const n=document.getElementById("m_an").value.trim();if(!n)return false;const pal=["#7C5CD6","#0E8AA8","#C9452F","#D1477A","#E0893B"];S.apps.push({id:uid(),name:n,icon:"star",color:pal[S.apps.length%pal.length],on:true});save();renderAdmin();renderUser();return true;});}
-
-/* İzinler */
-async function askPerms(){await testPerm("mic");await testPerm("cam");}
-async function testPerm(kind){
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setPermPill(kind,"no","desteklenmiyor");return;}
-  try{const s=await navigator.mediaDevices.getUserMedia(kind==="mic"?{audio:true}:{video:true});s.getTracks().forEach(t=>t.stop());setPermPill(kind,"ok","izin verildi");}
-  catch(e){setPermPill(kind,"no",e&&e.name==="NotAllowedError"?"reddedildi":"açılamadı");}
-}
-function setPermPill(kind,cls,txt){const el=document.getElementById(kind==="mic"?"permMic":"permCam");if(el){el.className="pill "+cls;el.textContent=txt;}}
-async function refreshPerms(){
-  if(!navigator.permissions||!navigator.permissions.query)return;
-  for(const[k,name]of[["mic","microphone"],["cam","camera"]]){
-    try{const st=await navigator.permissions.query({name});setPermPill(k,st.state==="granted"?"ok":st.state==="denied"?"no":"",st.state==="granted"?"izin verildi":st.state==="denied"?"reddedildi":"bilinmiyor");}catch(e){}
+function pinKey(k){
+  if(k==='del'){pinBuf=pinBuf.slice(0,-1);}else if(pinBuf.length<4){pinBuf+=k;}
+  const dots=document.querySelectorAll("#dots i");dots.forEach((d,i)=>d.classList.toggle("on",i<pinBuf.length));
+  if(pinBuf.length===4){
+    if(pinBuf===(S.settings.pin||"1234")){closeOv();openParent();}
+    else{const s=document.getElementById("pinScr");s.classList.add("err");setTimeout(()=>{pinBuf="";s.classList.remove("err");document.querySelectorAll("#dots i").forEach(d=>d.classList.remove("on"));},450);}
   }
 }
 
-/* Fotoğraf küçültme */
-function resizeImg(file,max,cb){
-  const r=new FileReader();
-  r.onload=()=>{const img=new Image();img.onload=()=>{let w=img.width,h=img.height;const sc=Math.min(1,max/Math.max(w,h));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*sc));c.height=Math.max(1,Math.round(h*sc));c.getContext("2d").drawImage(img,0,0,c.width,c.height);try{cb(c.toDataURL("image/jpeg",0.82));}catch(e){cb("");}};img.onerror=()=>cb("");img.src=r.result;};
-  r.onerror=()=>cb("");r.readAsDataURL(file);
-}
+/* ---------- Ebeveyn paneli ---------- */
+function openParent(){document.getElementById("home").hidden=true;document.getElementById("parent").hidden=false;renderParent();window.scrollTo(0,0);}
+function lockParent(){document.getElementById("parent").hidden=true;document.getElementById("home").hidden=false;renderHome();}
+function ic(p){return `<svg viewBox="0 0 24 24">${p}</svg>`;}
+function renderParent(){
+  const el=document.getElementById("parent");
+  const contactRows=S.contacts.map(c=>`<div class="row"><span class="av" style="background:${c.color}">${avatarInner(c)}</span>
+    <div class="meta"><b>${esc(c.name)}</b><small>${esc(c.rel||'—')} · ${c.call==='both'?'Sesli + görüntülü':c.call==='video'?'Görüntülü':'Sesli'}${c.photo?' · 📷':''}</small></div>
+    <div class="acts"><button class="mini" onclick="editContact('${c.id}')">Düzenle</button><button class="mini danger" onclick="delItem('contacts','${c.id}')">Sil</button></div></div>`).join("")||'<p class="hint">Henüz kişi yok.</p>';
+  const appRows=S.apps.map(a=>`<div class="toggle"><span class="ai" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:${a.color}">${ICONS[a.icon]||ICONS.star}</span><b>${esc(a.name)}</b><button class="sw" aria-pressed="${a.on}" onclick="toggleApp('${a.id}')" aria-label="${esc(a.name)}"></button></div>`).join("");
+  const routineRows=S.routine.map(r=>`<div class="row"><span class="av" style="background:var(--surface-2);color:var(--ink);font-size:20px">${r.icon}</span><div class="meta"><b>${esc(r.title)}</b><small>${esc(r.time)}</small></div><div class="acts"><button class="mini" onclick="editStep('${r.id}')">Düzenle</button><button class="mini danger" onclick="delItem('routine','${r.id}')">Sil</button></div></div>`).join("")||'<p class="hint">Henüz rutin yok.</p>';
+  const helpChips=S.contacts.map(c=>`<button class="chip" aria-pressed="${S.helpTo.includes(c.id)}" onclick="toggleHelp('${c.id}')"><span class="av" style="width:20px;height:20px;font-size:10px;background:${c.color}">${avatarInner(c)}</span>${esc(c.name)}</button>`).join("")||'<p class="hint">Önce kişi ekleyin.</p>';
+  const sz=S.settings.size;
+  el.innerHTML=`
+    <div class="pbar"><h1>Ebeveyn paneli</h1><button class="lock" onclick="lockParent()"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Kilitle ve çık</button></div>
+    <div class="psections">
+      <div class="card"><header><span class="ci">${ic('<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20a7 7 0 0 1 14 0z"/>')}</span><div><h3>Kullanıcı</h3><p>Ekranda görünen ad</p></div></header>
+        <div class="cbody"><div class="field"><label for="un">Ad</label><input id="un" type="text" value="${esc(S.userName)}" oninput="S.userName=this.value;save()"></div></div></div>
 
+      <div class="card"><header><span class="ci">${ic('<path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>')}</span><div><h3>Güvenli kişiler</h3><p>Fotoğraf ekle — çocuk resimden tanır</p></div><button class="btn add" onclick="editContact()">${ic('<path d="M12 5v14M5 12h14"/>')}Ekle</button></header><div class="cbody">${contactRows}</div></div>
+
+      <div class="card"><header><span class="ci">${ic('<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 7h6"/>')}</span><div><h3>İzin verilen uygulamalar</h3><p>Sadece bunlar ekranda görünür</p></div><button class="btn ghost add" onclick="addApp()">${ic('<path d="M12 5v14M5 12h14"/>')}Ekle</button></header><div class="cbody">${appRows}</div></div>
+
+      <div class="card"><header><span class="ci">${ic('<rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M8 3v4M16 3v4"/>')}</span><div><h3>Günlük rutin</h3><p>Görsel plan ve hatırlatmalar</p></div><button class="btn add" onclick="editStep()">${ic('<path d="M12 5v14M5 12h14"/>')}Ekle</button></header><div class="cbody">${routineRows}</div></div>
+
+      <div class="card"><header><span class="ci">${ic('<path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/>')}</span><div><h3>Yardım / SOS</h3><p>Butona basınca kime haber gitsin</p></div></header><div class="cbody"><div class="chips">${helpChips}</div></div></div>
+
+      <div class="card"><header><span class="ci">${ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>')}</span><div><h3>Erişilebilirlik</h3><p>Kızın için görünüm ve ses</p></div></header><div class="cbody">
+        <div class="field"><label>Yazı boyutu</label><div class="seg2">
+          <button aria-pressed="${sz==='normal'}" onclick="setSize('normal')">Normal</button>
+          <button aria-pressed="${sz==='big'}" onclick="setSize('big')">Büyük</button>
+          <button aria-pressed="${sz==='xl'}" onclick="setSize('xl')">Çok büyük</button></div></div>
+        <div class="toggle"><b>Yüksek kontrast</b><button class="sw" aria-pressed="${!!S.settings.contrast}" onclick="S.settings.contrast=!S.settings.contrast;save();renderParent()"></button></div>
+        <div class="toggle"><b>Sesli okuma (dokununca okur)</b><button class="sw" aria-pressed="${!!S.settings.readAloud}" onclick="S.settings.readAloud=!S.settings.readAloud;save();renderParent()"></button></div>
+        <div class="toggle"><b>Sesli arama butonu</b><button class="sw" aria-pressed="${!!S.voice}" onclick="S.voice=!S.voice;save();renderParent()"></button></div>
+      </div></div>
+
+      <div class="card"><header><span class="ci">${ic('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>')}</span><div><h3>İzinler</h3><p>Mikrofon ve kamera</p></div></header><div class="cbody">
+        <div class="row"><span class="av" style="background:var(--primary-soft);color:var(--primary)">${ic('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>')}</span><div class="meta"><b>Mikrofon</b></div><span class="pill" id="permMic">bilinmiyor</span></div>
+        <div class="row"><span class="av" style="background:var(--primary-soft);color:var(--primary)">${ic('<rect x="3" y="6" width="12" height="12" rx="3"/><path d="M15 10l6-3v10l-6-3z"/>')}</span><div class="meta"><b>Kamera</b></div><span class="pill" id="permCam">bilinmiyor</span></div>
+        <button class="btn ghost" onclick="askPerms()">İzinleri test et</button></div></div>
+
+      <div class="card"><header><span class="ci">${ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')}</span><div><h3>Güvenlik</h3><p>Panel şifresi (çocuk bilmemeli)</p></div></header><div class="cbody">
+        <div class="field"><label for="pin1">4 haneli şifre</label><input id="pin1" type="password" inputmode="numeric" maxlength="4" value="${esc(S.settings.pin)}" placeholder="••••"></div>
+        <button class="btn" onclick="savePin()">Şifreyi kaydet</button><p class="hint">Varsayılan şifre 1234. Kızının göremeyeceği bir şey seç.</p></div></div>
+
+      <p class="demo-tag">Yanımda · tasarım örneği — aramalar temsilidir, veriler yalnızca bu cihazda saklanır.</p>
+    </div>`;
+  refreshPerms();
+}
+function setSize(s){S.settings.size=s;save();renderParent();}
+function savePin(){const v=(document.getElementById("pin1").value||"").replace(/\D/g,"").slice(0,4);if(v.length!==4)return alert("Şifre 4 rakam olmalı.");S.settings.pin=v;save();alert("Şifre kaydedildi.");}
+function delItem(key,id){S[key]=S[key].filter(x=>x.id!==id);if(key==='contacts')S.helpTo=S.helpTo.filter(h=>h!==id);save();renderParent();}
+function toggleApp(id){const a=S.apps.find(x=>x.id===id);a.on=!a.on;save();renderParent();}
+function toggleHelp(id){S.helpTo=S.helpTo.includes(id)?S.helpTo.filter(h=>h!==id):[...S.helpTo,id];save();renderParent();}
+function addApp(){openModal("Uygulama ekle",`<div class="field"><label for="m_an">Uygulama adı</label><input id="m_an" type="text" placeholder="Örn. Oyunlar"></div>`,()=>{const n=document.getElementById("m_an").value.trim();if(!n)return false;const pal=["#7C5CD6","#0E8AA8","#C9452F","#D1477A","#E0893B","#1FA855"];S.apps.push({id:uid(),name:n,icon:"star",color:pal[S.apps.length%pal.length],on:true});save();renderParent();return true;});}
+
+/* İzinler */
+async function askPerms(){await testPerm("mic");await testPerm("cam");}
+async function testPerm(kind){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setPermPill(kind,"no","desteklenmiyor");return;}try{const s=await navigator.mediaDevices.getUserMedia(kind==="mic"?{audio:true}:{video:true});s.getTracks().forEach(t=>t.stop());setPermPill(kind,"ok","izin verildi");}catch(e){setPermPill(kind,"no",e&&e.name==="NotAllowedError"?"reddedildi":"açılamadı");}}
+function setPermPill(kind,cls,txt){const el=document.getElementById(kind==="mic"?"permMic":"permCam");if(el){el.className="pill "+cls;el.textContent=txt;}}
+async function refreshPerms(){if(!navigator.permissions||!navigator.permissions.query)return;for(const[k,name]of[["mic","microphone"],["cam","camera"]]){try{const st=await navigator.permissions.query({name});setPermPill(k,st.state==="granted"?"ok":st.state==="denied"?"no":"",st.state==="granted"?"izin verildi":st.state==="denied"?"reddedildi":"bilinmiyor");}catch(e){}}}
+
+/* Fotoğraf */
+function resizeImg(file,max,cb){const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{let w=img.width,h=img.height;const sc=Math.min(1,max/Math.max(w,h));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*sc));c.height=Math.max(1,Math.round(h*sc));c.getContext("2d").drawImage(img,0,0,c.width,c.height);try{cb(c.toDataURL("image/jpeg",0.82));}catch(e){cb("");}};img.onerror=()=>cb("");img.src=r.result;};r.onerror=()=>cb("");r.readAsDataURL(file);}
 let MC=null,ME=null,MP="";
-function ppHTML(c){return c.photo||MP?`<span class="pp-prev" id="m_pv"><img src="${(MP||c.photo)}" alt=""></span>`:`<span class="pp-prev" id="m_pv" style="background:${c.color}">${esc(initials(c.name||"?"))}</span>`;}
+function ppHTML(c){return (MP||c.photo)?`<span class="pp-prev" id="m_pv"><img src="${(MP||c.photo)}" alt=""></span>`:`<span class="pp-prev" id="m_pv" style="background:${c.color}">${esc(initials(c.name||"?"))}</span>`;}
 function editContact(id){
   const c=id?S.contacts.find(x=>x.id===id):{name:"",rel:"",phone:"",color:SW_COLORS[S.contacts.length%SW_COLORS.length],call:"both",photo:""};
   MC=c.color;MP=c.photo||"";
@@ -455,51 +443,33 @@ function editContact(id){
       <label class="btn ghost" style="cursor:pointer"><input type="file" accept="image/*" hidden onchange="pickPhoto(this,'${c.color}','${esc(c.name)}')">Fotoğraf seç</label>
       <button type="button" class="mini danger" onclick="clearPhoto('${c.color}','${esc(c.name)}')">Kaldır</button></div></div>
     <div class="field"><label for="m_n">Ad</label><input id="m_n" type="text" value="${esc(c.name)}" placeholder="Anne"></div>
-    <div class="field"><label for="m_r">İlişki (ekranda küçük yazı)</label><input id="m_r" type="text" value="${esc(c.rel||'')}" placeholder="Annen"></div>
+    <div class="field"><label for="m_r">İlişki</label><input id="m_r" type="text" value="${esc(c.rel||'')}" placeholder="Annen"></div>
     <div class="field"><label for="m_p">Telefon (isteğe bağlı)</label><input id="m_p" type="tel" value="${esc(c.phone||'')}" placeholder="05.."></div>
-    <div class="field"><label for="m_c">Arama türü</label><select id="m_c">
-      <option value="both" ${c.call==='both'?'selected':''}>Sesli + görüntülü</option>
-      <option value="voice" ${c.call==='voice'?'selected':''}>Yalnız sesli</option>
-      <option value="video" ${c.call==='video'?'selected':''}>Yalnız görüntülü</option></select></div>
+    <div class="field"><label for="m_c">Arama türü</label><select id="m_c"><option value="both" ${c.call==='both'?'selected':''}>Sesli + görüntülü</option><option value="voice" ${c.call==='voice'?'selected':''}>Yalnız sesli</option><option value="video" ${c.call==='video'?'selected':''}>Yalnız görüntülü</option></select></div>
     <div class="field"><label>Renk (fotoğraf yoksa)</label><div class="swatches" id="m_sw">${SW_COLORS.map(col=>`<button type="button" data-col="${col}" style="background:${col}" aria-pressed="${col===c.color}" onclick="pickColor('${col}')"></button>`).join("")}</div></div>`,
-    ()=>{const n=document.getElementById("m_n").value.trim();if(!n)return false;
-      const data={name:n,rel:document.getElementById("m_r").value.trim(),phone:document.getElementById("m_p").value.trim(),call:document.getElementById("m_c").value,color:MC,photo:MP};
-      if(id){Object.assign(c,data);}else{S.contacts.push({id:uid(),...data});}
-      save();renderAdmin();renderUser();return true;});
+    ()=>{const n=document.getElementById("m_n").value.trim();if(!n)return false;const data={name:n,rel:document.getElementById("m_r").value.trim(),phone:document.getElementById("m_p").value.trim(),call:document.getElementById("m_c").value,color:MC,photo:MP};if(id){Object.assign(c,data);}else{S.contacts.push({id:uid(),...data});}save();renderParent();return true;});
 }
 function pickPhoto(inp,color,name){const f=inp.files&&inp.files[0];if(!f)return;resizeImg(f,320,d=>{MP=d||"";const pv=document.getElementById("m_pv");if(pv){pv.innerHTML=MP?`<img src="${MP}" alt="">`:esc(initials(name||"?"));pv.style.background=MP?"transparent":color;}});}
 function clearPhoto(color,name){MP="";const pv=document.getElementById("m_pv");if(pv){pv.innerHTML=esc(initials(name||"?"));pv.style.background=color;}}
 function pickColor(col){MC=col;document.querySelectorAll("#m_sw button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.col===col)));}
 function editStep(id){
-  const r=id?S.routine.find(x=>x.id===id):{time:"12:00",title:"",icon:EMOJIS[0]};
-  ME=r.icon;
+  const r=id?S.routine.find(x=>x.id===id):{time:"12:00",title:"",icon:EMOJIS[0]};ME=r.icon;
   openModal(id?"Adımı düzenle":"Adım ekle",`
     <div class="field"><label for="m_t">Başlık</label><input id="m_t" type="text" value="${esc(r.title)}" placeholder="Öğle yemeği"></div>
     <div class="field"><label for="m_tm">Saat</label><input id="m_tm" type="text" value="${esc(r.time)}" placeholder="13:00"></div>
     <div class="field"><label>Resim</label><div class="emojis" id="m_em">${EMOJIS.map(e=>`<button type="button" data-em="${e}" aria-pressed="${e===r.icon}" onclick="pickEmoji('${e}')">${e}</button>`).join("")}</div></div>`,
-    ()=>{const t=document.getElementById("m_t").value.trim();if(!t)return false;
-      const data={time:document.getElementById("m_tm").value.trim()||"—",title:t,icon:ME};
-      if(id){Object.assign(r,data);}else{S.routine.push({id:uid(),done:false,...data});}
-      save();renderAdmin();renderUser();return true;});
+    ()=>{const t=document.getElementById("m_t").value.trim();if(!t)return false;const data={time:document.getElementById("m_tm").value.trim()||"—",title:t,icon:ME};if(id){Object.assign(r,data);}else{S.routine.push({id:uid(),done:false,...data});}save();renderParent();return true;});
 }
 function pickEmoji(e){ME=e;document.querySelectorAll("#m_em button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.em===e)));}
 
 /* Modal */
 let onSave=null;
-function openModal(title,bodyHTML,save_){
-  onSave=save_;
-  document.getElementById("modalHost").innerHTML=`
-    <div class="modal" onclick="if(event.target===this)closeModal()">
-      <div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}">
-        <header><h3>${esc(title)}</h3><button class="icon-btn" aria-label="Kapat" onclick="closeModal()"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-        <div class="body">${bodyHTML}</div>
-        <div class="foot"><button class="btn ghost" onclick="closeModal()">Vazgeç</button><button class="btn" onclick="saveModal()">Kaydet</button></div>
-      </div></div>`;
-}
+function openModal(title,bodyHTML,save_){onSave=save_;document.getElementById("modalHost").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><header><h3>${esc(title)}</h3><button class="iconbtn" aria-label="Kapat" onclick="closeModal()"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="cbody">${bodyHTML}</div><div class="foot"><button class="btn ghost" onclick="closeModal()">Vazgeç</button><button class="btn" onclick="saveModal()">Kaydet</button></div></div></div>`;}
 function closeModal(){document.getElementById("modalHost").innerHTML="";onSave=null;}
 function saveModal(){if(onSave&&onSave()===false)return;closeModal();}
 
-renderUser();renderAdmin();
+renderHome();
 setInterval(()=>{const c=document.getElementById("clk");if(c)c.textContent=clockStr();},15000);
 </script>
+
 </body></html>
