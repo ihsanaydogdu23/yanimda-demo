@@ -156,6 +156,7 @@
   .row{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
   .row .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--fh);font-weight:800;flex:0 0 auto;overflow:hidden}
   .row .av img{width:100%;height:100%;object-fit:cover}
+  .row .av svg{width:24px;height:24px}
   .row .meta{min-width:0;flex:1}
   .row .meta b{font-family:var(--fh);font-size:15px}
   .row .meta small{display:block;color:var(--muted);font-size:12px}
@@ -236,10 +237,10 @@ const DEFAULT={
     {id:"c3",name:"Abla",rel:"Kardeşin",phone:"",color:"#E0893B",call:"both",photo:""}
   ],
   apps:[
-    {id:"yt",name:"YouTube",icon:"play",color:"#E4532A",on:true},
-    {id:"wa",name:"WhatsApp",icon:"chat",color:"#1FA855",on:true},
-    {id:"mz",name:"Müzik",icon:"music",color:"#7C5CD6",on:true},
-    {id:"ft",name:"Fotoğraflar",icon:"photo",color:"#0E8AA8",on:true}
+    {id:"yt",name:"YouTube",icon:"play",color:"#E4532A",on:true,url:"https://m.youtube.com/"},
+    {id:"wa",name:"WhatsApp",icon:"chat",color:"#1FA855",on:true,url:"https://wa.me/"},
+    {id:"mz",name:"Müzik",icon:"music",color:"#7C5CD6",on:true,url:"https://music.youtube.com/"},
+    {id:"ft",name:"Fotoğraflar",icon:"photo",color:"#0E8AA8",on:true,url:"https://photos.google.com/"}
   ],
   routine:[
     {id:"r1",time:"08:00",title:"Günaydın, kahvaltı",icon:"🍳",done:true},
@@ -251,12 +252,13 @@ const DEFAULT={
   helpTo:["c1","c2"]
 };
 let S=load();
-function load(){try{const r=localStorage.getItem("yanimda3");if(r){const o=JSON.parse(r);o.settings=Object.assign({},DEFAULT.settings,o.settings||{});return o;}}catch(e){}return structuredClone(DEFAULT);}
+function load(){try{const r=localStorage.getItem("yanimda3");if(r){const o=JSON.parse(r);o.settings=Object.assign({},DEFAULT.settings,o.settings||{});const AU={yt:"https://m.youtube.com/",wa:"https://wa.me/",mz:"https://music.youtube.com/",ft:"https://photos.google.com/"};(o.apps||[]).forEach(a=>{if(!a.url&&AU[a.id])a.url=AU[a.id];});return o;}}catch(e){}return structuredClone(DEFAULT);}
 function save(){try{localStorage.setItem("yanimda3",JSON.stringify(S));}catch(e){}}
 const uid=()=>"x"+Math.random().toString(36).slice(2,8);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const initials=n=>String(n).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toLocaleUpperCase("tr-TR");
 function avatarInner(c){return c.photo?`<img src="${c.photo}" alt="">`:esc(initials(c.name));}
+function safeUrl(u){u=String(u||"").trim();return (/^https?:\/\//i.test(u)&&!/[\s<>"']/.test(u))?u:"";}
 function isDark(){const r=document.documentElement;return r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);}
 function applyPrefs(){const app=document.getElementById("app");app.dataset.size=S.settings.size;app.classList.toggle("hc",!!S.settings.contrast);app.classList.toggle("dk",isDark());}
 try{const t=localStorage.getItem("yanimda-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}
@@ -278,8 +280,7 @@ function renderHome(){
         <span class="cta"><svg viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>${c.call==='video'?'Görüntülü':'Ara'}</span>
       </button>
     </div>`).join("");
-  const apps=S.apps.filter(a=>a.on).map(a=>`
-    <button class="app-tile" onclick="openApp('${esc(a.name)}')"><span class="ai" style="background:${a.color}">${ICONS[a.icon]||ICONS.star}</span><span>${esc(a.name)}</span></button>`).join("");
+  const apps=S.apps.filter(a=>a.on).map(a=>{const u=safeUrl(a.url);const inner=`<span class="ai" style="background:${a.color}">${ICONS[a.icon]||ICONS.star}</span><span>${esc(a.name)}</span>`;return u?`<a class="app-tile" href="${u}" target="_blank" rel="noopener">${inner}</a>`:`<button class="app-tile" onclick="openApp('${esc(a.name)}')">${inner}</button>`;}).join("");
   const steps=S.routine.map(r=>`
     <div class="step ${r.done?'done':''} ${r===now?'now':''}">
       <span class="em">${r.icon||'•'}</span>
@@ -380,7 +381,7 @@ function renderParent(){
   const contactRows=S.contacts.map(c=>`<div class="row"><span class="av" style="background:${c.color}">${avatarInner(c)}</span>
     <div class="meta"><b>${esc(c.name)}</b><small>${esc(c.rel||'—')} · ${c.call==='both'?'Sesli + görüntülü':c.call==='video'?'Görüntülü':'Sesli'}${c.photo?' · 📷':''}</small></div>
     <div class="acts"><button class="mini" onclick="editContact('${c.id}')">Düzenle</button><button class="mini danger" onclick="delItem('contacts','${c.id}')">Sil</button></div></div>`).join("")||'<p class="hint">Henüz kişi yok.</p>';
-  const appRows=S.apps.map(a=>`<div class="toggle"><span class="ai" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:${a.color}">${ICONS[a.icon]||ICONS.star}</span><b>${esc(a.name)}</b><button class="sw" aria-pressed="${a.on}" onclick="toggleApp('${a.id}')" aria-label="${esc(a.name)}"></button></div>`).join("");
+  const appRows=S.apps.map(a=>`<div class="row"><span class="av" style="background:${a.color}">${ICONS[a.icon]||ICONS.star}</span><div class="meta"><b>${esc(a.name)}</b><small>${a.url?esc(String(a.url).replace(/^https?:\/\//,"")):"örnek (bağlantısız)"}</small></div><div class="acts"><button class="sw" aria-pressed="${a.on}" onclick="toggleApp('${a.id}')" aria-label="${esc(a.name)}"></button><button class="mini" onclick="editApp('${a.id}')">Düzenle</button><button class="mini danger" onclick="delItem('apps','${a.id}')">Sil</button></div></div>`).join("");
   const routineRows=S.routine.map(r=>`<div class="row"><span class="av" style="background:var(--surface-2);color:var(--ink);font-size:20px">${r.icon}</span><div class="meta"><b>${esc(r.title)}</b><small>${esc(r.time)}</small></div><div class="acts"><button class="mini" onclick="editStep('${r.id}')">Düzenle</button><button class="mini danger" onclick="delItem('routine','${r.id}')">Sil</button></div></div>`).join("")||'<p class="hint">Henüz rutin yok.</p>';
   const helpChips=S.contacts.map(c=>`<button class="chip" aria-pressed="${S.helpTo.includes(c.id)}" onclick="toggleHelp('${c.id}')"><span class="av" style="width:20px;height:20px;font-size:10px;background:${c.color}">${avatarInner(c)}</span>${esc(c.name)}</button>`).join("")||'<p class="hint">Önce kişi ekleyin.</p>';
   const sz=S.settings.size;
@@ -426,7 +427,18 @@ function savePin(){const v=(document.getElementById("pin1").value||"").replace(/
 function delItem(key,id){S[key]=S[key].filter(x=>x.id!==id);if(key==='contacts')S.helpTo=S.helpTo.filter(h=>h!==id);save();renderParent();}
 function toggleApp(id){const a=S.apps.find(x=>x.id===id);a.on=!a.on;save();renderParent();}
 function toggleHelp(id){S.helpTo=S.helpTo.includes(id)?S.helpTo.filter(h=>h!==id):[...S.helpTo,id];save();renderParent();}
-function addApp(){openModal("Uygulama ekle",`<div class="field"><label for="m_an">Uygulama adı</label><input id="m_an" type="text" placeholder="Örn. Oyunlar"></div>`,()=>{const n=document.getElementById("m_an").value.trim();if(!n)return false;const pal=["#7C5CD6","#0E8AA8","#C9452F","#D1477A","#E0893B","#1FA855"];S.apps.push({id:uid(),name:n,icon:"star",color:pal[S.apps.length%pal.length],on:true});save();renderParent();return true;});}
+let MAC=null;
+function editApp(id){
+  const a=id?S.apps.find(x=>x.id===id):{name:"",url:"",icon:"star",color:SW_COLORS[S.apps.length%SW_COLORS.length],on:true};
+  MAC=a.color;
+  openModal(id?"Uygulamayı düzenle":"Uygulama ekle",`
+    <div class="field"><label for="m_an">Ad</label><input id="m_an" type="text" value="${esc(a.name)}" placeholder="Örn. Oyunlar"></div>
+    <div class="field"><label for="m_au">Açılacak bağlantı</label><input id="m_au" type="url" value="${esc(a.url||'')}" placeholder="https://..."><small class="hint">Dokununca bu adres açılır. Örn. YouTube: https://m.youtube.com/ · Boş bırakılırsa örnek olarak açılır.</small></div>
+    <div class="field"><label>Renk</label><div class="swatches" id="m_sw">${SW_COLORS.map(col=>`<button type="button" data-col="${col}" style="background:${col}" aria-pressed="${col===a.color}" onclick="pickAppColor('${col}')"></button>`).join("")}</div></div>`,
+    ()=>{const n=document.getElementById("m_an").value.trim();if(!n)return false;const data={name:n,url:safeUrl(document.getElementById("m_au").value),color:MAC};if(id){Object.assign(a,data);}else{S.apps.push({id:uid(),icon:"star",on:true,...data});}save();renderParent();return true;});
+}
+function addApp(){editApp();}
+function pickAppColor(col){MAC=col;document.querySelectorAll("#m_sw button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.col===col)));}
 
 /* İzinler */
 async function askPerms(){await testPerm("mic");await testPerm("cam");}
